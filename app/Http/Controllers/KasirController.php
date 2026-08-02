@@ -22,8 +22,9 @@ class KasirController extends Controller
         return view('kasir.index', [
             'kategori' => $kategori,
             'pelanggan' => $pelanggan,
-            'ongkirTarif' => config('ongkir.tarif'),
+            'ongkirTarif' => config('ongkir.jarak_biaya_per_500m'),
             'ongkirGratisMinItem' => config('ongkir.gratis_min_item'),
+            'ongkirGratisMaxJarak' => config('ongkir.gratis_max_jarak_m'),
         ]);
     }
 

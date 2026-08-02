@@ -10,5 +10,5 @@ class MenuBahanBaku extends Pivot
 
     public $timestamps = false;
 
-    protected $fillable = ['id_menu', 'id_bahan', 'takaran'];
+    protected $fillable = ['id_menu', 'id_bahan', 'takaran', 'qty_per_menu'];
 }

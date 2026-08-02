@@ -32,12 +32,21 @@
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Harga (Rp)</label>
+                            <label class="form-label">Harga Jual (Rp)</label>
                             <input type="number" step="500" min="0" name="harga" class="form-control @error('harga') is-invalid @enderror"
                                    value="{{ old('harga', $menu->harga ?? '') }}" required>
                             @error('harga')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Harga Modal (Rp)</label>
+                            <input type="number" step="500" min="0" name="harga_modal" class="form-control @error('harga_modal') is-invalid @enderror"
+                                   value="{{ old('harga_modal', $menu->harga_modal ?? '') }}" required>
+                            @error('harga_modal')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <small class="text-secondary">Biaya bahan baku per porsi untuk hitung laba.</small>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Status</label>

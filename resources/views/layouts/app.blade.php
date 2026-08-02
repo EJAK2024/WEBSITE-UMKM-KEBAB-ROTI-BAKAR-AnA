@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'POS AnA') — {{ config('app.name') }}</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
@@ -87,7 +90,7 @@
     </style>
     @stack('styles')
 </head>
-<body data-ongkir-tarif="{{ config('ongkir.tarif') }}" data-ongkir-min-item="{{ config('ongkir.gratis_min_item') }}">
+<body data-ongkir-tarif="{{ config('ongkir.jarak_biaya_per_500m') }}" data-ongkir-min-item="{{ config('ongkir.gratis_min_item') }}" data-ongkir-max-jarak="{{ config('ongkir.gratis_max_jarak_m') }}">
 
 <aside class="sidebar brand-bg no-print" id="sidebar">
     <div class="p-3 d-flex align-items-center gap-2">
@@ -109,6 +112,10 @@
         <a href="{{ route('pesanan.index') }}" class="nav-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
             <i class="bi bi-receipt me-2"></i>Pesanan
         </a>
+        <a href="{{ route('kitchen') }}" class="nav-link {{ request()->routeIs('kitchen') ? 'active' : '' }}">
+            <i class="bi bi-egg-fried me-2"></i>Dapur
+        </a>
+        @if (auth()->user()->isOwner())
         <a href="{{ route('laporan') }}" class="nav-link {{ request()->routeIs('laporan') ? 'active' : '' }}">
             <i class="bi bi-graph-up me-2"></i>Laporan
         </a>
@@ -132,6 +139,7 @@
         <a href="{{ route('karyawan.index') }}" class="nav-link {{ request()->routeIs('karyawan.*') ? 'active' : '' }}">
             <i class="bi bi-people me-2"></i>Karyawan
         </a>
+        @endif
         <a href="{{ route('pelanggan.index') }}" class="nav-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
             <i class="bi bi-person-lines-fill me-2"></i>Pelanggan
         </a>

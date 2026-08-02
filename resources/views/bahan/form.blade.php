@@ -9,7 +9,7 @@
         <div class="col-lg-6">
             <div class="card">
                 <div class="card-body">
-                    <form method="POST" action="{{ isset($bahan) ? route('bahan.update', $bahan) : route('bahan.store') }}">
+                    <form method="POST" action="{{ isset($bahan) ? route('bahan.update', ['bahan' => $bahan, 'page' => request()->query('page', 1)]) : route('bahan.store') }}">
                         @csrf
                         @if (isset($bahan)) @method('PUT') @endif
                         <div class="mb-3">
@@ -28,6 +28,24 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Stok Saat Ini</label>
+                                <input type="number" step="0.01" min="0" name="stok" class="form-control @error('stok') is-invalid @enderror"
+                                       value="{{ old('stok', $bahan->stok ?? '0') }}" required>
+                                @error('stok')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Stok Minimum</label>
+                                <input type="number" step="0.01" min="0" name="stok_minimum" class="form-control @error('stok_minimum') is-invalid @enderror"
+                                       value="{{ old('stok_minimum', $bahan->stok_minimum ?? '0') }}" required>
+                                @error('stok_minimum')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
                         <div class="mb-3">
                             <label class="form-label">Supplier Utama</label>
                             <select name="id_supplier_utama" class="form-select">
@@ -45,6 +63,15 @@
                                     <option value="{{ $s->id_supplier }}" {{ old('id_supplier_cadangan', $bahan->id_supplier_cadangan ?? '') == $s->id_supplier ? 'selected' : '' }}>{{ $s->nama_supplier }}</option>
                                 @endforeach
                             </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tanggal Kedaluwarsa</label>
+                            <input type="date" name="tanggal_kedaluwarsa" class="form-control @error('tanggal_kedaluwarsa') is-invalid @enderror"
+                                   value="{{ old('tanggal_kedaluwarsa', $bahan->tanggal_kedaluwarsa?->format('Y-m-d') ?? '') }}">
+                            @error('tanggal_kedaluwarsa')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <small class="text-secondary">Kosongkan jika tidak ada tanggal kedaluwarsa.</small>
                         </div>
                         <div class="d-flex justify-content-end gap-2">
                             <a href="{{ route('bahan.index') }}" class="btn btn-outline-secondary">Batal</a>

@@ -19,13 +19,13 @@ class Pesanan extends Model
         'id_pelanggan',
         'id_karyawan',
         'jenis_pesanan',
-        'jarak_km',
+        'jarak_meter',
         'status_pesanan',
     ];
 
     protected $casts = [
         'tanggal_pesanan' => 'datetime',
-        'jarak_km' => 'decimal:1',
+        'jarak_meter' => 'integer',
     ];
 
     const JENIS_PESANAN = ['Dine-in', 'Take Away', 'Delivery'];

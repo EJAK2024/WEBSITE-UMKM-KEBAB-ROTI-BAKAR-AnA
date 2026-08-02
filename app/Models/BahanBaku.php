@@ -12,7 +12,13 @@ class BahanBaku extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['nama_bahan', 'satuan', 'id_supplier_utama', 'id_supplier_cadangan'];
+    protected $fillable = ['nama_bahan', 'satuan', 'id_supplier_utama', 'id_supplier_cadangan', 'stok', 'stok_minimum', 'tanggal_kedaluwarsa'];
+
+    protected $casts = [
+        'stok' => 'decimal:2',
+        'stok_minimum' => 'decimal:2',
+        'tanggal_kedaluwarsa' => 'date',
+    ];
 
     public function supplierUtama()
     {
@@ -27,6 +33,6 @@ class BahanBaku extends Model
     public function menus()
     {
         return $this->belongsToMany(Menu::class, 'menu_bahan_baku', 'id_bahan', 'id_menu')
-            ->withPivot('takaran');
+            ->withPivot('takaran', 'qty_per_menu');
     }
 }

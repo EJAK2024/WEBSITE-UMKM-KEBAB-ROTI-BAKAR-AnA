@@ -81,7 +81,7 @@
                     <hr class="my-2">
                     <div class="row mb-2"><div class="col-5 text-secondary">Kasir</div><div class="col-7">{{ $pesanan->karyawan?->nama_karyawan }}</div></div>
                     <div class="row mb-2"><div class="col-5 text-secondary">Tanggal</div><div class="col-7">{{ $pesanan->tanggal_pesanan->format('d/m/Y H:i') }}</div></div>
-                    <div class="row mb-2"><div class="col-5 text-secondary">Jenis</div><div class="col-7">{{ $pesanan->jenis_pesanan }} @if ($pesanan->jarak_km !== null)({{ $pesanan->jarak_km }} km)@endif</div></div>
+                    <div class="row mb-2"><div class="col-5 text-secondary">Jenis</div><div class="col-7">{{ $pesanan->jenis_pesanan }} @if ($pesanan->jarak_meter !== null)({{ $pesanan->jarak_meter }}m)@endif</div></div>
                     <div class="row mb-2"><div class="col-5 text-secondary">Status</div><div class="col-7">@include('partials.badge-status', ['status' => $pesanan->status_pesanan])</div></div>
                     <hr class="my-2">
                     <div class="row mb-2"><div class="col-5 text-secondary">Metode Bayar</div><div class="col-7 fw-semibold">{{ $pesanan->pembayaran?->metode_pembayaran }}</div></div>

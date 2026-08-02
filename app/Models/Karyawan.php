@@ -48,4 +48,9 @@ class Karyawan extends Authenticatable
     {
         return $this->jabatan->pluck('nama_jabatan')->join(', ');
     }
+
+    public function isOwner(): bool
+    {
+        return $this->jabatan->contains('nama_jabatan', 'Owner');
+    }
 }

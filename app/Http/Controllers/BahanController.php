@@ -17,7 +17,10 @@ class BahanController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('bahan.index', ['bahan' => $bahan, 'cari' => $request->query('cari')]);
+        return response()->view('bahan.index', ['bahan' => $bahan, 'cari' => $request->query('cari')])
+            ->header('Cache-Control', 'no-cache, no-store, must-revalidate')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', '0');
     }
 
     public function create()
@@ -29,22 +32,30 @@ class BahanController extends Controller
     {
         BahanBaku::create($request->validated());
 
-        return redirect()->route('bahan.index')->with('success', 'Bahan baku berhasil ditambahkan.');
+        $lastPage = BahanBaku::count() > 0 ? (int) ceil(BahanBaku::count() / 10) : 1;
+
+        return redirect()->route('bahan.index', ['page' => $lastPage])->with('success', 'Bahan baku berhasil ditambahkan.');
     }
 
     public function edit(BahanBaku $bahan)
     {
-        return view('bahan.form', [
+        return response()->view('bahan.form', [
             'bahan' => $bahan,
             'supplierList' => Supplier::orderBy('nama_supplier')->get(),
-        ]);
+            'currentPage' => request()->query('page', 1),
+        ])
+            ->header('Cache-Control', 'no-cache, no-store, must-revalidate')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', '0');
     }
 
     public function update(BahanRequest $request, BahanBaku $bahan)
     {
         $bahan->update($request->validated());
 
-        return redirect()->route('bahan.index')->with('success', 'Bahan baku berhasil diperbarui.');
+        $page = $request->query('page', 1);
+
+        return redirect()->route('bahan.index', ['page' => $page])->with('success', 'Bahan baku berhasil diperbarui.');
     }
 
     public function destroy(BahanBaku $bahan)

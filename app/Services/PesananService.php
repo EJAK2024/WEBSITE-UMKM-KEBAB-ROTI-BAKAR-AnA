@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\BahanBaku;
 use App\Models\Menu;
 use App\Models\Pelanggan;
 use App\Models\Pesanan;
@@ -9,16 +10,28 @@ use Illuminate\Support\Facades\DB;
 
 class PesananService
 {
-    public function hitungOngkir(string $jenisPesanan, int $jumlahTotal): float
+    public function hitungOngkir(string $jenisPesanan, int $jumlahTotal, ?float $jarakMeter = null): float
     {
         if ($jenisPesanan !== 'Delivery') {
             return 0;
         }
 
-        if ($jumlahTotal >= (int) config('ongkir.gratis_min_item')) {
+        $jarak = (float) ($jarakMeter ?? 0);
+
+        // Gratis ongkir jika qty > 4 DAN jarak <= 800m
+        if ($jumlahTotal >= (int) config('ongkir.gratis_min_item')
+            && $jarak <= (int) config('ongkir.gratis_max_jarak_m')) {
             return 0;
         }
 
+        // Jarak > 800m: Rp3000 per 500m
+        if ($jarak > (int) config('ongkir.gratis_max_jarak_m')) {
+            $lebihDari = $jarak - (int) config('ongkir.gratis_max_jarak_m');
+            $blok500m = ceil($lebihDari / 500);
+            return $blok500m * (float) config('ongkir.jarak_biaya_per_500m');
+        }
+
+        // Jarak <= 800m tapi qty < 4: tetap bayar ongkir
         return (float) config('ongkir.tarif');
     }
 
@@ -56,7 +69,8 @@ class PesananService
     public function buatPesanan(array $data): int
     {
         $hitungan = $this->hitungSubtotal($data['items']);
-        $biayaOngkir = $this->hitungOngkir($data['jenis_pesanan'], $hitungan['jumlah_total']);
+        $jarakMeter = $data['jenis_pesanan'] === 'Delivery' ? (float) ($data['jarak_km'] ?? 0) : null;
+        $biayaOngkir = $this->hitungOngkir($data['jenis_pesanan'], $hitungan['jumlah_total'], $jarakMeter);
         $totalBayar = $hitungan['subtotal_total'] + $biayaOngkir;
 
         return DB::transaction(function () use ($data, $hitungan, $biayaOngkir, $totalBayar) {
@@ -66,7 +80,7 @@ class PesananService
                 'id_pelanggan' => $idPelanggan,
                 'id_karyawan' => auth()->id(),
                 'jenis_pesanan' => $data['jenis_pesanan'],
-                'jarak_km' => $data['jenis_pesanan'] === 'Delivery' ? $data['jarak_km'] : null,
+                'jarak_meter' => $data['jenis_pesanan'] === 'Delivery' ? (int) ($data['jarak_km'] ?? 0) : null,
                 'status_pesanan' => 'Diproses',
             ]);
 
@@ -76,6 +90,8 @@ class PesananService
                     'jumlah' => $d['jumlah'],
                     'subtotal' => $d['subtotal'],
                 ]);
+
+                $this->kurangiStok($d['menu']->id_menu, $d['jumlah']);
             }
 
             $pesanan->pembayaran()->create([
@@ -105,5 +121,32 @@ class PesananService
         ]);
 
         return $pelanggan->id_pelanggan;
+    }
+
+    private function kurangiStok(int $idMenu, int $jumlahMenu): void
+    {
+        $bahanList = DB::table('menu_bahan_baku')
+            ->where('id_menu', $idMenu)
+            ->get();
+
+        foreach ($bahanList as $bahan) {
+            $qtyDipakai = (float) $bahan->qty_per_menu * $jumlahMenu;
+
+            $stokSekarang = DB::table('bahan_baku')
+                ->where('id_bahan', $bahan->id_bahan)
+                ->value('stok');
+
+            if ((float) $stokSekarang < $qtyDipakai) {
+                $namaBahan = DB::table('bahan_baku')
+                    ->where('id_bahan', $bahan->id_bahan)
+                    ->value('nama_bahan');
+
+                throw new \RuntimeException("Stok bahan \"{$namaBahan}\" tidak mencukupi. Sisa: {$stokSekarang}, dibutuhkan: {$qtyDipakai}");
+            }
+
+            DB::table('bahan_baku')
+                ->where('id_bahan', $bahan->id_bahan)
+                ->decrement('stok', $qtyDipakai);
+        }
     }
 }

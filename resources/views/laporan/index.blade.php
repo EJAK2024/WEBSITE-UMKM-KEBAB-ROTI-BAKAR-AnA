@@ -39,14 +39,14 @@
         </div>
         <div class="col-6 col-xl-2">
             <div class="card"><div class="card-body text-center">
-                <div class="fs-4 fw-bold brand-text">{{ \App\Support\Format::rupiah($ringkasan->total_ongkir ?? 0) }}</div>
-                <div class="small text-secondary">Ongkir</div>
+                <div class="fs-4 fw-bold text-danger">{{ \App\Support\Format::rupiah($totalHpp ?? 0) }}</div>
+                <div class="small text-secondary">HPP (Modal)</div>
             </div></div>
         </div>
         <div class="col-6 col-xl-2">
             <div class="card"><div class="card-body text-center">
-                <div class="fs-4 fw-bold text-info">{{ $ringkasan->dine_in ?? 0 }}</div>
-                <div class="small text-secondary">Dine-in</div>
+                <div class="fs-4 fw-bold {{ ($laba ?? 0) >= 0 ? 'text-success' : 'text-danger' }}">{{ \App\Support\Format::rupiah($laba ?? 0) }}</div>
+                <div class="small text-secondary">Laba Bersih</div>
             </div></div>
         </div>
         <div class="col-6 col-xl-2">

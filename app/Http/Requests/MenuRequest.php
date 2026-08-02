@@ -18,6 +18,7 @@ class MenuRequest extends FormRequest
             'nama_menu' => ['required', 'string', 'max:50'],
             'id_kategori' => ['required', 'integer', 'exists:kategori_menu,id_kategori'],
             'harga' => ['required', 'numeric', 'min:0'],
+            'harga_modal' => ['required', 'numeric', 'min:0'],
             'status' => ['required', Rule::in(['Aktif', 'Nonaktif'])],
         ];
     }
@@ -27,7 +28,8 @@ class MenuRequest extends FormRequest
         return [
             'nama_menu.required' => 'Nama menu wajib diisi.',
             'id_kategori.required' => 'Kategori wajib dipilih.',
-            'harga.required' => 'Harga wajib diisi.',
+            'harga.required' => 'Harga jual wajib diisi.',
+            'harga_modal.required' => 'Harga modal wajib diisi.',
         ];
     }
 }

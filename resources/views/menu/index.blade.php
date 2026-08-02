@@ -35,7 +35,9 @@
                         <th style="width:80px;">ID</th>
                         <th>Nama Menu</th>
                         <th>Kategori</th>
-                        <th class="text-end">Harga</th>
+                        <th class="text-end">Harga Jual</th>
+                        <th class="text-end">Harga Modal</th>
+                        <th class="text-end">Laba/pcs</th>
                         <th>Status</th>
                         <th class="text-end">Aksi</th>
                     </tr>
@@ -47,6 +49,10 @@
                             <td class="fw-semibold">{{ $m->nama_menu }}</td>
                             <td>{{ $m->kategori?->nama_kategori }}</td>
                             <td class="text-end">{{ \App\Support\Format::rupiah($m->harga) }}</td>
+                            <td class="text-end">{{ \App\Support\Format::rupiah($m->harga_modal) }}</td>
+                            <td class="text-end fw-semibold {{ ($m->harga - $m->harga_modal) > 0 ? 'text-success' : 'text-danger' }}">
+                                {{ \App\Support\Format::rupiah($m->harga - $m->harga_modal) }}
+                            </td>
                             <td>
                                 @if ($m->status === 'Aktif')
                                     <span class="badge badge-status bg-success">Aktif</span>
@@ -63,7 +69,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="text-center text-secondary py-5">Belum ada data.</td></tr>
+                        <tr><td colspan="8" class="text-center text-secondary py-5">Belum ada data.</td></tr>
                     @endforelse
                 </tbody>
             </table>

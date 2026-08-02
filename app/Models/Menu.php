@@ -12,10 +12,11 @@ class Menu extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['nama_menu', 'id_kategori', 'harga', 'status'];
+    protected $fillable = ['nama_menu', 'id_kategori', 'harga', 'harga_modal', 'status'];
 
     protected $casts = [
         'harga' => 'decimal:2',
+        'harga_modal' => 'decimal:2',
     ];
 
     public function kategori()
@@ -26,7 +27,7 @@ class Menu extends Model
     public function bahanBaku()
     {
         return $this->belongsToMany(BahanBaku::class, 'menu_bahan_baku', 'id_menu', 'id_bahan')
-            ->withPivot('takaran');
+            ->withPivot('takaran', 'qty_per_menu');
     }
 
     public function detail()

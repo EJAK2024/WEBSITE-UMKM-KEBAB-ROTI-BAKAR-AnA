@@ -2,8 +2,9 @@
  * Kasir — Keranjang, filter menu, validasi form
  */
 
-const ONGKIR_TARIF = Number(document.body.dataset.ongkirTarif || 5000);
+const ONGKIR_TARIF = Number(document.body.dataset.ongkirTarif || 3000);
 const ONGKIR_MIN = Number(document.body.dataset.ongkirMinItem || 4);
+const ONGKIR_MAX_JARAK = Number(document.body.dataset.ongkirMaxJarak || 800);
 
 const rupiah = (v) => 'Rp ' + Number(v || 0).toLocaleString('id-ID');
 
@@ -28,7 +29,22 @@ function hitungTotal() {
     let subtotal = 0, item = 0;
     keranjang.forEach((v) => { subtotal += v.harga * v.jumlah; item += v.jumlah; });
     const isDelivery = document.querySelector('input[name="jenis_pesanan"]:checked')?.value === 'Delivery';
-    const ongkir = (isDelivery && item < ONGKIR_MIN) ? ONGKIR_TARIF : 0;
+    let ongkir = 0;
+    if (isDelivery) {
+        const jarak = Number(document.getElementById('jarakKm').value || 0);
+        // Gratis ongkir jika qty >= 4 DAN jarak <= 800m
+        if (item >= ONGKIR_MIN && jarak <= ONGKIR_MAX_JARAK) {
+            ongkir = 0;
+        } else if (jarak > ONGKIR_MAX_JARAK) {
+            // Jarak > 800m: Rp3000 per 500m
+            const lebihDari = jarak - ONGKIR_MAX_JARAK;
+            const blok = Math.ceil(lebihDari / 500);
+            ongkir = blok * ONGKIR_TARIF;
+        } else if (item < ONGKIR_MIN) {
+            // Qty < 4: tetap bayar ongkir
+            ongkir = ONGKIR_TARIF;
+        }
+    }
     return { subtotal, ongkir, total: subtotal + ongkir, item };
 }
 
@@ -66,33 +82,61 @@ function renderKeranjang() {
     }
 }
 
-function validasiForm() {
-    const { item, total } = hitungTotal();
-    if (!item) { alert('Keranjang masih kosong.'); return false; }
-    const jenis = document.querySelector('input[name="jenis_pesanan"]:checked').value;
-    const metode = document.getElementById('metodeBayar').value;
-    const idPelanggan = document.getElementById('pilihPelanggan').value;
-
-    if (jenis === 'Delivery') {
-        const jarak = document.getElementById('jarakKm').value;
-        if (jarak === '' || Number(jarak) <= 0) { alert('Jarak (km) wajib diisi untuk Delivery.'); return false; }
-    }
-    if (!idPelanggan) {
-        const nama = document.querySelector('input[name="pelanggan_baru[nama_pelanggan]"]').value.trim();
-        if (!nama) { alert('Nama pelanggan wajib diisi untuk pelanggan baru.'); return false; }
-        if (jenis === 'Delivery') {
-            const alamat = document.querySelector('textarea[name="pelanggan_baru[alamat]"]').value.trim();
-            if (!alamat) { alert('Alamat wajib diisi untuk Delivery.'); return false; }
-        }
-    }
-    if (metode === 'Tunai') {
-        const uang = Number(document.getElementById('uangDibayar').value || 0);
-        if (uang < total) { alert('Uang dibayar kurang dari total tagihan.'); return false; }
-    }
-    return true;
-}
-
 document.addEventListener('DOMContentLoaded', () => {
+    const formPesanan = document.getElementById('formPesanan');
+    let sedangProses = false;
+
+    formPesanan.addEventListener('submit', function (e) {
+        if (sedangProses) { e.preventDefault(); return; }
+
+        const { item, total } = hitungTotal();
+        if (!item) { alert('Keranjang masih kosong.'); e.preventDefault(); return; }
+        const jenis = document.querySelector('input[name="jenis_pesanan"]:checked').value;
+        const metode = document.getElementById('metodeBayar').value;
+        const idPelanggan = document.getElementById('pilihPelanggan').value;
+
+        if (jenis === 'Delivery') {
+            const jarak = document.getElementById('jarakKm').value;
+            if (jarak === '' || Number(jarak) <= 0) { alert('Jarak (meter) wajib diisi untuk Delivery.'); e.preventDefault(); return; }
+        }
+        if (!idPelanggan) {
+            const nama = document.querySelector('input[name="pelanggan_baru[nama_pelanggan]"]').value.trim();
+            if (!nama) { alert('Nama pelanggan wajib diisi untuk pelanggan baru.'); e.preventDefault(); return; }
+            if (jenis === 'Delivery') {
+                const alamat = document.querySelector('textarea[name="pelanggan_baru[alamat]"]').value.trim();
+                if (!alamat) { alert('Alamat wajib diisi untuk Delivery.'); e.preventDefault(); return; }
+            }
+        }
+        if (metode === 'Tunai') {
+            const uang = Number(document.getElementById('uangDibayar').value || 0);
+            if (uang < total) { alert('Uang dibayar kurang dari total tagihan.'); e.preventDefault(); return; }
+        }
+
+        formPesanan.querySelectorAll('input[name^="items"]').forEach((el) => el.remove());
+        let idx = 0;
+        keranjang.forEach((v) => {
+            const idInput = document.createElement('input');
+            idInput.type = 'hidden';
+            idInput.name = `items[${idx}][id_menu]`;
+            idInput.value = v.id;
+            formPesanan.appendChild(idInput);
+
+            const jumlahInput = document.createElement('input');
+            jumlahInput.type = 'hidden';
+            jumlahInput.name = `items[${idx}][jumlah]`;
+            jumlahInput.value = v.jumlah;
+            formPesanan.appendChild(jumlahInput);
+            idx++;
+        });
+
+        sedangProses = true;
+        const btn = formPesanan.querySelector('button.btn-brand');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Memproses...';
+        }
+    });
+
     document.querySelectorAll('.menu-card').forEach((el) => {
         el.addEventListener('click', () => {
             tambahMenu(Number(el.dataset.id), el.dataset.nama, Number(el.dataset.harga));

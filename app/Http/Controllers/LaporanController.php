@@ -28,6 +28,16 @@ class LaporanController extends Controller
             )
             ->first();
 
+        $totalHpp = DB::table('detail_pesanan as d')
+            ->join('pesanan as p', 'p.id_pesanan', '=', 'd.id_pesanan')
+            ->join('menu as m', 'm.id_menu', '=', 'd.id_menu')
+            ->where('p.status_pesanan', '!=', 'Dibatalkan')
+            ->whereBetween(DB::raw('DATE(p.tanggal_pesanan)'), [$dari, $sampai])
+            ->selectRaw('COALESCE(SUM(m.harga_modal * d.jumlah), 0) AS total_hpp')
+            ->value('total_hpp');
+
+        $laba = (float) ($ringkasan->total_penjualan ?? 0) - (float) $totalHpp;
+
         $menuTerlaris = DB::table('detail_pesanan as d')
             ->join('pesanan as p', 'p.id_pesanan', '=', 'd.id_pesanan')
             ->join('menu as m', 'm.id_menu', '=', 'd.id_menu')
@@ -60,6 +70,8 @@ class LaporanController extends Controller
             'dari' => $dari,
             'sampai' => $sampai,
             'ringkasan' => $ringkasan,
+            'totalHpp' => $totalHpp,
+            'laba' => $laba,
             'menuTerlaris' => $menuTerlaris,
             'perHari' => $perHari,
             'metodeBayar' => $metodeBayar,

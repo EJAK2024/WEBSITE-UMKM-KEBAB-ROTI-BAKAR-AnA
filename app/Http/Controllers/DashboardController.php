@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BahanBaku;
 use App\Models\Menu;
 use App\Models\Pelanggan;
 use App\Models\Pembayaran;
@@ -66,6 +67,64 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
+        $stokRendah = BahanBaku::where('stok', '<=', DB::raw('stok_minimum'))
+            ->with('supplierUtama', 'supplierCadangan')
+            ->orderBy('stok')
+            ->get();
+
+        $stokHabis = BahanBaku::where('stok', '<=', 0)
+            ->count();
+
+        $kedaluwarsa3Hari = BahanBaku::whereNotNull('tanggal_kedaluwarsa')
+            ->where('tanggal_kedaluwarsa', '<=', now()->addDays(3))
+            ->orderBy('tanggal_kedaluwarsa')
+            ->get();
+
+        $totalHppHariIni = DB::table('detail_pesanan as d')
+            ->join('pesanan as p', 'p.id_pesanan', '=', 'd.id_pesanan')
+            ->join('menu as m', 'm.id_menu', '=', 'd.id_menu')
+            ->whereDate('p.tanggal_pesanan', $tanggal)
+            ->where('p.status_pesanan', '!=', 'Dibatalkan')
+            ->selectRaw('COALESCE(SUM(m.harga_modal * d.jumlah), 0) AS total_hpp')
+            ->value('total_hpp');
+
+        $labaHariIni = (float) ($hariIni->total_penjualan ?? 0) - (float) $totalHppHariIni;
+
+        $totalHppKeseluruhan = DB::table('detail_pesanan as d')
+            ->join('pesanan as p', 'p.id_pesanan', '=', 'd.id_pesanan')
+            ->join('menu as m', 'm.id_menu', '=', 'd.id_menu')
+            ->where('p.status_pesanan', '!=', 'Dibatalkan')
+            ->selectRaw('COALESCE(SUM(m.harga_modal * d.jumlah), 0) AS total_hpp')
+            ->value('total_hpp');
+
+        $labaKeseluruhan = (float) $keseluruhan->total_penjualan - (float) $totalHppKeseluruhan;
+
+        $jamRamai = Pesanan::whereDate('tanggal_pesanan', $tanggal)
+            ->where('status_pesanan', '!=', 'Dibatalkan')
+            ->selectRaw('HOUR(tanggal_pesanan) AS jam, COUNT(*) AS jumlah')
+            ->groupBy('jam')
+            ->orderBy('jam')
+            ->get();
+
+        $jamRamaiLabel = [];
+        $jamRamaiData = [];
+        for ($h = 8; $h <= 22; $h++) {
+            $jamRamaiLabel[] = sprintf('%02d:00', $h);
+            $found = $jamRamai->firstWhere('jam', $h);
+            $jamRamaiData[] = $found ? $found->jumlah : 0;
+        }
+
+        $rekomendasiRestock = BahanBaku::where('stok', '<=', DB::raw('stok_minimum'))
+            ->with('supplierUtama', 'supplierCadangan')
+            ->orderBy('stok')
+            ->get()
+            ->map(function ($b) {
+                $kebutuhan = (float) $b->stok_minimum * 2 - (float) $b->stok;
+                $b->qty_rekomendasi = max(0, round($kebutuhan, 2));
+                $b->supplier_prioritas = $b->supplierUtama ?? $b->supplierCadangan;
+                return $b;
+            });
+
         return view('dashboard.index', compact(
             'tanggal',
             'hariIni',
@@ -74,6 +133,15 @@ class DashboardController extends Controller
             'grafikNilai',
             'menuTerlaris',
             'pesananTerbaru',
+            'stokRendah',
+            'stokHabis',
+            'kedaluwarsa3Hari',
+            'labaHariIni',
+            'labaKeseluruhan',
+            'jamRamai',
+            'jamRamaiLabel',
+            'jamRamaiData',
+            'rekomendasiRestock',
         ));
     }
 }

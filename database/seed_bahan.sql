@@ -1,37 +1,99 @@
 USE db_kebab_ana;
 
-INSERT INTO bahan_baku (id_bahan, nama_bahan, satuan, id_supplier_utama, id_supplier_cadangan) VALUES
-(1, 'Daging Kebab', 'kg', 2, NULL),
-(2, 'Kulit Kebab', 'pcs', 1, NULL),
-(3, 'Roti Tawar', 'pcs', 3, NULL),
-(4, 'Telur', 'kg', NULL, NULL),
-(5, 'Sosis', 'pcs', NULL, NULL),
-(6, 'Keju', 'pcs', 4, NULL),
-(7, 'Selada', 'ikat', NULL, NULL),
-(8, 'Saus', 'sachet', 4, NULL),
-(9, 'Margarin', 'kg', 3, NULL),
-(10, 'Selai Coklat', 'kg', NULL, NULL),
-(11, 'Selai Srikaya', 'kg', NULL, NULL),
-(12, 'Selai Nanas', 'kg', NULL, NULL),
-(13, 'Selai Strawberry', 'kg', NULL, NULL),
-(14, 'Selai Blueberry', 'kg', NULL, NULL),
-(15, 'Selai Kacang', 'kg', NULL, NULL);
+-- PERBARUI: tambahkan stok, stok_minimum, tanggal_kedaluwarsa ke bahan_baku
+UPDATE bahan_baku SET stok = 15.00, stok_minimum = 5.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 5 DAY) WHERE id_bahan = 1;
+UPDATE bahan_baku SET stok = 80.00, stok_minimum = 30.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 14 DAY) WHERE id_bahan = 2;
+UPDATE bahan_baku SET stok = 60.00, stok_minimum = 20.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 7 DAY) WHERE id_bahan = 3;
+UPDATE bahan_baku SET stok = 10.00, stok_minimum = 5.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 10 DAY) WHERE id_bahan = 4;
+UPDATE bahan_baku SET stok = 50.00, stok_minimum = 15.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 20 DAY) WHERE id_bahan = 5;
+UPDATE bahan_baku SET stok = 40.00, stok_minimum = 10.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 15 DAY) WHERE id_bahan = 6;
+UPDATE bahan_baku SET stok = 20.00, stok_minimum = 8.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 2 DAY) WHERE id_bahan = 7;
+UPDATE bahan_baku SET stok = 100.00, stok_minimum = 20.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 30 DAY) WHERE id_bahan = 8;
+UPDATE bahan_baku SET stok = 12.00, stok_minimum = 4.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 60 DAY) WHERE id_bahan = 9;
+UPDATE bahan_baku SET stok = 5.00, stok_minimum = 2.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 90 DAY) WHERE id_bahan = 10;
+UPDATE bahan_baku SET stok = 3.00, stok_minimum = 2.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 90 DAY) WHERE id_bahan = 11;
+UPDATE bahan_baku SET stok = 3.00, stok_minimum = 2.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 90 DAY) WHERE id_bahan = 12;
+UPDATE bahan_baku SET stok = 3.00, stok_minimum = 2.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 90 DAY) WHERE id_bahan = 13;
+UPDATE bahan_baku SET stok = 3.00, stok_minimum = 2.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 90 DAY) WHERE id_bahan = 14;
+UPDATE bahan_baku SET stok = 4.00, stok_minimum = 2.00, tanggal_kedaluwarsa = DATE_ADD(CURDATE(), INTERVAL 90 DAY) WHERE id_bahan = 15;
 
--- Komposisi Kebab (menu 1-5)
-INSERT INTO menu_bahan_baku (id_menu, id_bahan, takaran) VALUES
-(1, 1, '1 porsi'), (1, 2, '1 pcs'), (1, 7, 'secukupnya'), (1, 8, '1 sachet'), (1, 9, '1 sdm'),
-(2, 1, '1 porsi'), (2, 2, '1 pcs'), (2, 4, '1 butir'), (2, 7, 'secukupnya'), (2, 8, '1 sachet'), (2, 9, '1 sdm'),
-(3, 1, '1 porsi'), (3, 2, '1 pcs'), (3, 5, '1 pcs'), (3, 7, 'secukupnya'), (3, 8, '1 sachet'), (3, 9, '1 sdm'),
-(4, 1, '1 porsi'), (4, 2, '1 pcs'), (4, 4, '1 butir'), (4, 5, '1 pcs'), (4, 7, 'secukupnya'), (4, 8, '1 sachet'), (4, 9, '1 sdm'),
-(5, 1, '1 porsi'), (5, 2, '1 pcs'), (5, 4, '1 butir'), (5, 5, '1 pcs'), (5, 6, '1 pcs'), (5, 7, 'secukupnya'), (5, 8, '1 sachet'), (5, 9, '1 sdm');
+-- PERBARUI: tambahkan qty_per_menu ke menu_bahan_baku
+-- Kebab (menu 1-5)
+UPDATE menu_bahan_baku SET qty_per_menu = 0.15 WHERE id_menu = 1 AND id_bahan = 1;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 1 AND id_bahan = 2;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 1 AND id_bahan = 7;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 1 AND id_bahan = 8;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 1 AND id_bahan = 9;
 
--- Komposisi Roti Bakar (menu 6-12) & Menu Special (13)
-INSERT INTO menu_bahan_baku (id_menu, id_bahan, takaran) VALUES
-(6, 3, '2 pcs'), (6, 9, '1 sdm'), (6, 10, 'secukupnya'), (6, 11, 'secukupnya'),
-(7, 3, '2 pcs'), (7, 9, '1 sdm'), (7, 10, 'secukupnya'), (7, 12, 'secukupnya'),
-(8, 3, '2 pcs'), (8, 9, '1 sdm'), (8, 10, 'secukupnya'), (8, 13, 'secukupnya'),
-(9, 3, '2 pcs'), (9, 9, '1 sdm'), (9, 10, 'secukupnya'), (9, 14, 'secukupnya'),
-(10, 3, '2 pcs'), (10, 9, '1 sdm'), (10, 10, 'secukupnya'), (10, 15, 'secukupnya'),
-(11, 3, '2 pcs'), (11, 9, '1 sdm'), (11, 10, 'secukupnya'), (11, 6, '1 pcs'),
-(12, 3, '2 pcs'), (12, 9, '1 sdm'), (12, 11, 'secukupnya'), (12, 6, '1 pcs'),
-(13, 3, '2 pcs'), (13, 9, '1 sdm'), (13, 10, 'secukupnya'), (13, 6, '1 pcs');
+UPDATE menu_bahan_baku SET qty_per_menu = 0.15 WHERE id_menu = 2 AND id_bahan = 1;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 2 AND id_bahan = 2;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 2 AND id_bahan = 4;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 2 AND id_bahan = 7;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 2 AND id_bahan = 8;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 2 AND id_bahan = 9;
+
+UPDATE menu_bahan_baku SET qty_per_menu = 0.15 WHERE id_menu = 3 AND id_bahan = 1;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 3 AND id_bahan = 2;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 3 AND id_bahan = 5;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 3 AND id_bahan = 7;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 3 AND id_bahan = 8;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 3 AND id_bahan = 9;
+
+UPDATE menu_bahan_baku SET qty_per_menu = 0.15 WHERE id_menu = 4 AND id_bahan = 1;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 4 AND id_bahan = 2;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 4 AND id_bahan = 4;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 4 AND id_bahan = 5;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 4 AND id_bahan = 7;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 4 AND id_bahan = 8;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 4 AND id_bahan = 9;
+
+UPDATE menu_bahan_baku SET qty_per_menu = 0.15 WHERE id_menu = 5 AND id_bahan = 1;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 5 AND id_bahan = 2;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 5 AND id_bahan = 4;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 5 AND id_bahan = 5;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 5 AND id_bahan = 6;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 5 AND id_bahan = 7;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 5 AND id_bahan = 8;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 5 AND id_bahan = 9;
+
+-- Roti Bakar (menu 6-12)
+UPDATE menu_bahan_baku SET qty_per_menu = 2.00 WHERE id_menu = 6 AND id_bahan = 3;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 6 AND id_bahan = 9;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 6 AND id_bahan = 10;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 6 AND id_bahan = 11;
+
+UPDATE menu_bahan_baku SET qty_per_menu = 2.00 WHERE id_menu = 7 AND id_bahan = 3;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 7 AND id_bahan = 9;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 7 AND id_bahan = 10;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 7 AND id_bahan = 12;
+
+UPDATE menu_bahan_baku SET qty_per_menu = 2.00 WHERE id_menu = 8 AND id_bahan = 3;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 8 AND id_bahan = 9;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 8 AND id_bahan = 10;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 8 AND id_bahan = 13;
+
+UPDATE menu_bahan_baku SET qty_per_menu = 2.00 WHERE id_menu = 9 AND id_bahan = 3;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 9 AND id_bahan = 9;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 9 AND id_bahan = 10;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 9 AND id_bahan = 14;
+
+UPDATE menu_bahan_baku SET qty_per_menu = 2.00 WHERE id_menu = 10 AND id_bahan = 3;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 10 AND id_bahan = 9;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 10 AND id_bahan = 10;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 10 AND id_bahan = 15;
+
+UPDATE menu_bahan_baku SET qty_per_menu = 2.00 WHERE id_menu = 11 AND id_bahan = 3;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 11 AND id_bahan = 9;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 11 AND id_bahan = 10;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 11 AND id_bahan = 6;
+
+UPDATE menu_bahan_baku SET qty_per_menu = 2.00 WHERE id_menu = 12 AND id_bahan = 3;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 12 AND id_bahan = 9;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 12 AND id_bahan = 11;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 12 AND id_bahan = 6;
+
+-- Menu Special (menu 13)
+UPDATE menu_bahan_baku SET qty_per_menu = 2.00 WHERE id_menu = 13 AND id_bahan = 3;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.02 WHERE id_menu = 13 AND id_bahan = 9;
+UPDATE menu_bahan_baku SET qty_per_menu = 0.05 WHERE id_menu = 13 AND id_bahan = 10;
+UPDATE menu_bahan_baku SET qty_per_menu = 1.00 WHERE id_menu = 13 AND id_bahan = 6;

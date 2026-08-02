@@ -60,7 +60,8 @@ class MenuController extends Controller
     public function destroy(Menu $menu)
     {
         if ($menu->detail()->exists()) {
-            return back()->withErrors(['hapus' => 'Menu tidak bisa dihapus karena sudah dipakai di transaksi pesanan.']);
+            $menu->update(['status' => 'Nonaktif']);
+            return redirect()->route('menu.index')->with('success', 'Menu berhasil dinonaktifkan karena sudah dipakai di transaksi.');
         }
         $menu->bahanBaku()->detach();
         $menu->delete();

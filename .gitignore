@@ -2,6 +2,16 @@
 .DS_Store
 .env
 .env.backup
+bussnies_rules.png
+AGENTS.md
+Data_Dictionary.docx
+diagram_proses_bisnis MABD.png
+erd.png
+kebab.png
+Refined_Data_Dictionary.docx
+roti bakar.png
+vite.config.js
+WhatsApp Image 2026-07-31 at 19.15.40.jpeg
 .env.production
 .phpactor.json
 .phpunit.result.cache

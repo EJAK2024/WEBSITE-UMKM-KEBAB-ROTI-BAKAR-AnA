@@ -36,7 +36,7 @@
         <tr><td>No.</td><td class="right">#{{ $pesanan->id_pesanan }}</td></tr>
         <tr><td>Tanggal</td><td class="right">{{ $pesanan->tanggal_pesanan->format('d/m/Y H:i') }}</td></tr>
         <tr><td>Kasir</td><td class="right">{{ $pesanan->karyawan?->nama_karyawan }}</td></tr>
-        <tr><td>Jenis</td><td class="right">{{ $pesanan->jenis_pesanan }}@if ($pesanan->jarak_km !== null) ({{ $pesanan->jarak_km }} km)@endif</td></tr>
+        <tr><td>Jenis</td><td class="right">{{ $pesanan->jenis_pesanan }}@if ($pesanan->jarak_meter !== null) ({{ $pesanan->jarak_meter }}m)@endif</td></tr>
         <tr><td>Pelanggan</td><td class="right">{{ $pesanan->pelanggan?->nama_pelanggan }}</td></tr>
     </table>
 

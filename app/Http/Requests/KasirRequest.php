@@ -18,7 +18,7 @@ class KasirRequest extends FormRequest
     {
         return [
             'jenis_pesanan' => ['required', Rule::in(Pesanan::JENIS_PESANAN)],
-            'jarak_km' => ['nullable', 'numeric', 'min:0', 'max:999'],
+            'jarak_km' => ['nullable', 'integer', 'min:0', 'max:99999'],
             'id_pelanggan' => ['nullable', 'integer', 'exists:pelanggan,id_pelanggan'],
             'pelanggan_baru.nama_pelanggan' => ['nullable', 'string', 'max:50'],
             'pelanggan_baru.no_telepon' => ['nullable', 'string', 'max:20'],
@@ -49,7 +49,7 @@ class KasirRequest extends FormRequest
             $data = $this->validated();
 
             if ($data['jenis_pesanan'] === 'Delivery' && empty($data['jarak_km'])) {
-                $validator->errors()->add('jarak_km', 'Jarak (km) wajib diisi untuk pesanan Delivery.');
+                $validator->errors()->add('jarak_km', 'Jarak (meter) wajib diisi untuk pesanan Delivery.');
             }
 
             if (empty($data['id_pelanggan'])) {

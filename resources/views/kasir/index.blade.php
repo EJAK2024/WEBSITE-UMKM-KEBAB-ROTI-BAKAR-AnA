@@ -54,7 +54,7 @@
         </div>
 
         <div class="col-lg-5">
-            <form method="POST" action="{{ route('kasir.pesanan.store') }}" id="formPesanan" onsubmit="return validasiForm()">
+            <form method="POST" action="{{ route('kasir.pesanan.store') }}" id="formPesanan">
                 @csrf
                 <div class="card mb-3">
                     <div class="card-header bg-white fw-semibold">Keranjang</div>
@@ -143,8 +143,8 @@
                                     <input type="text" name="pelanggan_baru[no_telepon]" class="form-control form-control-sm" value="{{ old('pelanggan_baru.no_telepon') }}">
                                 </div>
                                 <div class="col-6">
-                                    <label class="form-label small">Jarak (km) * <span class="text-secondary fw-normal" id="jarakNote" style="display:none;">— wajib utk Delivery</span></label>
-                                    <input type="number" step="0.1" min="0" name="jarak_km" id="jarakKm" class="form-control form-control-sm" value="{{ old('jarak_km') }}">
+                                    <label class="form-label small">Jarak (meter) * <span class="text-secondary fw-normal" id="jarakNote" style="display:none;">— wajib utk Delivery</span></label>
+                                    <input type="number" step="100" min="0" name="jarak_km" id="jarakKm" class="form-control form-control-sm" value="{{ old('jarak_km') }}">
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label small">Alamat</label>
@@ -170,7 +170,8 @@
 
                         <div class="alert alert-info py-2 small mb-0">
                             <i class="bi bi-info-circle me-1"></i>
-                            Ongkir Delivery <strong>{{ \App\Support\Format::rupiah($ongkirTarif) }}</strong> jika jumlah item &lt; {{ $ongkirGratisMinItem }}, gratis jika &ge; {{ $ongkirGratisMinItem }}.
+                            Delivery: Gratis ongkir jika qty &ge; {{ $ongkirGratisMinItem }} item & jarak &le; {{ $ongkirGratisMaxJarak }}m.
+                            Jarak &gt; {{ $ongkirGratisMaxJarak }}m: {{ \App\Support\Format::rupiah($ongkirTarif) }} per 500m.
                         </div>
                     </div>
                     <div class="card-footer bg-white">
