@@ -5,7 +5,7 @@
 @section('page', 'Kasir')
 
 @php
-    $ongkirTarif = config('ongkir.tarif');
+    $ongkirTarif = config('ongkir.jarak_biaya_per_500m');
     $ongkirGratisMinItem = config('ongkir.gratis_min_item');
 @endphp
 
@@ -186,5 +186,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/kasir.js') }}"></script>
+    <script src="{{ asset('js/kasir.js') }}?v={{ filemtime(public_path('js/kasir.js')) }}"></script>
 @endpush

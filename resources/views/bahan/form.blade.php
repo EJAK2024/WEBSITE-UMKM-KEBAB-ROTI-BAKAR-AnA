@@ -67,14 +67,14 @@
                         <div class="mb-3">
                             <label class="form-label">Tanggal Kedaluwarsa</label>
                             <input type="date" name="tanggal_kedaluwarsa" class="form-control @error('tanggal_kedaluwarsa') is-invalid @enderror"
-                                   value="{{ old('tanggal_kedaluwarsa', $bahan->tanggal_kedaluwarsa?->format('Y-m-d') ?? '') }}">
+                                   value="{{ old('tanggal_kedaluwarsa', $bahan?->tanggal_kedaluwarsa?->format('Y-m-d') ?? '') }}">
                             @error('tanggal_kedaluwarsa')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                             <small class="text-secondary">Kosongkan jika tidak ada tanggal kedaluwarsa.</small>
                         </div>
                         <div class="d-flex justify-content-end gap-2">
-                            <a href="{{ route('bahan.index') }}" class="btn btn-outline-secondary">Batal</a>
+                            <a href="{{ route('bahan.index', ['page' => request()->query('page', 1)]) }}" class="btn btn-outline-secondary">Batal</a>
                             <button class="btn btn-brand">Simpan</button>
                         </div>
                     </form>

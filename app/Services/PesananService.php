@@ -134,6 +134,7 @@ class PesananService
 
             $stokSekarang = DB::table('bahan_baku')
                 ->where('id_bahan', $bahan->id_bahan)
+                ->lockForUpdate()
                 ->value('stok');
 
             if ((float) $stokSekarang < $qtyDipakai) {

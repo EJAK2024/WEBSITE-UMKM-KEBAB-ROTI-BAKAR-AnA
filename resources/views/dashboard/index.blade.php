@@ -111,6 +111,7 @@
                             <th class="text-center">Stok</th>
                             <th class="text-center">Stok Min.</th>
                             <th>Satuan</th>
+                            <th class="text-center">Sisa Waktu Habis</th>
                             <th class="text-center">Restok</th>
                             <th>Supplier</th>
                             <th class="text-center">Status</th>
@@ -123,6 +124,25 @@
                                 <td class="text-center">{{ number_format($b->stok, 2) }}</td>
                                 <td class="text-center">{{ number_format($b->stok_minimum, 2) }}</td>
                                 <td>{{ $b->satuan }}</td>
+                                <td class="text-center">
+                                    @if ($b->stok <= 0)
+                                        <span class="badge bg-danger">Habis</span>
+                                    @elseif ($b->laju_konsumsi <= 0)
+                                        <span class="text-secondary small">Tidak ada data</span>
+                                    @elseif ($b->sisa_jam >= 24)
+                                        <span class="fw-semibold text-success">
+                                            {{ floor($b->sisa_jam / 24) }}h {{ $b->sisa_jam % 24 }}j
+                                        </span>
+                                    @elseif ($b->sisa_jam >= 1)
+                                        <span class="fw-semibold text-warning">
+                                            {{ $b->sisa_jam }}j {{ $b->sisa_menit }}m
+                                        </span>
+                                    @else
+                                        <span class="fw-semibold text-danger">
+                                            {{ $b->sisa_jam }}j {{ $b->sisa_menit }}m {{ $b->sisa_detik }}d
+                                        </span>
+                                    @endif
+                                </td>
                                 <td class="text-center fw-semibold text-primary">
                                     {{ $b->qty_rekomendasi > 0 ? $b->qty_rekomendasi . ' ' . $b->satuan : '-' }}
                                 </td>
@@ -145,9 +165,11 @@
                     </tbody>
                 </table>
             </div>
+            @if(auth()->user()->isOwner())
             <div class="card-footer bg-white">
                 <a href="{{ route('bahan.index') }}" class="btn btn-sm btn-outline-warning">Kelola Stok Bahan Baku</a>
             </div>
+            @endif
         </div>
     @endif
 
@@ -190,9 +212,11 @@
                     </tbody>
                 </table>
             </div>
+            @if(auth()->user()->isOwner())
             <div class="card-footer bg-white">
                 <a href="{{ route('bahan.index') }}" class="btn btn-sm btn-outline-danger">Kelola Bahan Baku</a>
             </div>
+            @endif
         </div>
     @endif
 

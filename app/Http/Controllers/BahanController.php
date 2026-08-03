@@ -25,7 +25,10 @@ class BahanController extends Controller
 
     public function create()
     {
-        return view('bahan.form', ['supplierList' => Supplier::orderBy('nama_supplier')->get()]);
+        return view('bahan.form', [
+            'bahan' => null,
+            'supplierList' => Supplier::orderBy('nama_supplier')->get(),
+        ]);
     }
 
     public function store(BahanRequest $request)

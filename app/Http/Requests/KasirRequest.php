@@ -43,10 +43,17 @@ class KasirRequest extends FormRequest
         ];
     }
 
+    public function prepareForValidation(): void
+    {
+        if ($this->id_pelanggan === '') {
+            $this->merge(['id_pelanggan' => null]);
+        }
+    }
+
     public function withValidator($validator): void
     {
         $validator->after(function ($validator) {
-            $data = $this->validated();
+            $data = $this->input();
 
             if ($data['jenis_pesanan'] === 'Delivery' && empty($data['jarak_km'])) {
                 $validator->errors()->add('jarak_km', 'Jarak (meter) wajib diisi untuk pesanan Delivery.');

@@ -125,6 +125,42 @@ class DashboardController extends Controller
                 return $b;
             });
 
+        $jamPerHari = 10;
+        $hariAnalisis = 30;
+        $totalJamAnalisis = $jamPerHari * $hariAnalisis;
+
+        $konsumsiPerBahan = DB::table('detail_pesanan as dp')
+            ->join('pesanan as p', 'p.id_pesanan', '=', 'dp.id_pesanan')
+            ->join('menu_bahan_baku as mbb', 'mbb.id_menu', '=', 'dp.id_menu')
+            ->where('p.status_pesanan', '!=', 'Dibatalkan')
+            ->where('p.tanggal_pesanan', '>=', now()->subDays($hariAnalisis))
+            ->select('mbb.id_bahan', DB::raw('SUM(dp.jumlah * mbb.qty_per_menu) AS total_terpakai'))
+            ->groupBy('mbb.id_bahan')
+            ->pluck('total_terpakai', 'id_bahan');
+
+        $rekomendasiRestock->each(function ($b) use ($konsumsiPerBahan, $totalJamAnalisis) {
+            $totalTerpakai = (float) ($konsumsiPerBahan[$b->id_bahan] ?? 0);
+            $stokSekarang = (float) $b->stok;
+
+            if ($stokSekarang <= 0 || $totalTerpakai <= 0) {
+                $b->sisa_jam = 0;
+                $b->sisa_menit = 0;
+                $b->sisa_detik = 0;
+                $b->laju_konsumsi = 0;
+                return;
+            }
+
+            $lajuPerJam = $totalTerpakai / $totalJamAnalisis;
+            $b->laju_konsumsi = $lajuPerJam;
+            $sisaJamTotal = $stokSekarang / $lajuPerJam;
+
+            $b->sisa_jam = (int) floor($sisaJamTotal);
+            $sisaSetelahJam = ($sisaJamTotal - $b->sisa_jam) * 60;
+            $b->sisa_menit = (int) floor($sisaSetelahJam);
+            $sisaSetelahMenit = ($sisaSetelahJam - $b->sisa_menit) * 60;
+            $b->sisa_detik = (int) round($sisaSetelahMenit);
+        });
+
         return view('dashboard.index', compact(
             'tanggal',
             'hariIni',

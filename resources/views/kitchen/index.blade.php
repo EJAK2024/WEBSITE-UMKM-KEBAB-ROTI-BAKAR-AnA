@@ -69,7 +69,7 @@
                         <div class="card-footer bg-white">
                             <form method="POST" action="{{ route('pesanan.status', $p) }}" class="d-flex gap-2">
                                 @csrf @method('PUT')
-                                <input type="hidden" name="status_pesanan" value="Selesai">
+                                <input type="hidden" name="status" value="Selesai">
                                 <button class="btn btn-success btn-sm flex-grow-1" onclick="return confirm('Tandai pesanan #{{ $p->id_pesanan }} selesai?')">
                                     <i class="bi bi-check-lg me-1"></i>Selesai
                                 </button>

@@ -72,7 +72,7 @@
                             <td class="small text-secondary">{{ $p->tanggal_pesanan->format('d/m/Y H:i') }}</td>
                             <td>{{ $p->pelanggan?->nama_pelanggan }}</td>
                             <td class="small">{{ $p->karyawan?->nama_karyawan }}</td>
-                            <td>{{ $p->jenis_pesanan }}@if ($p->jarak_km !== null) <small class="text-secondary">({{ $p->jarak_km }} km)</small>@endif</td>
+                            <td>{{ $p->jenis_pesanan }}@if ($p->jarak_meter !== null) <small class="text-secondary">({{ $p->jarak_meter }}m)</small>@endif</td>
                             <td class="text-center">{{ $p->total_item }}</td>
                             <td class="text-end fw-semibold">{{ \App\Support\Format::rupiah($p->pembayaran?->total_bayar) }}</td>
                             <td>@include('partials.badge-status', ['status' => $p->status_pesanan])</td>
