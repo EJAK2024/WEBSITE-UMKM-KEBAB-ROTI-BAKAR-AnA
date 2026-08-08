@@ -22,21 +22,10 @@ class LaporanController extends Controller
                 'COUNT(*) AS jumlah_pesanan,
                  COALESCE(SUM(pembayaran.total_bayar), 0) AS total_penjualan,
                  COALESCE(SUM(pembayaran.biaya_ongkir), 0) AS total_ongkir,
-                 SUM(CASE WHEN pesanan.jenis_pesanan = "Dine-in" THEN 1 ELSE 0 END) AS dine_in,
                  SUM(CASE WHEN pesanan.jenis_pesanan = "Take Away" THEN 1 ELSE 0 END) AS take_away,
                  SUM(CASE WHEN pesanan.jenis_pesanan = "Delivery" THEN 1 ELSE 0 END) AS delivery'
             )
             ->first();
-
-        $totalHpp = DB::table('detail_pesanan as d')
-            ->join('pesanan as p', 'p.id_pesanan', '=', 'd.id_pesanan')
-            ->join('menu as m', 'm.id_menu', '=', 'd.id_menu')
-            ->where('p.status_pesanan', '!=', 'Dibatalkan')
-            ->whereBetween(DB::raw('DATE(p.tanggal_pesanan)'), [$dari, $sampai])
-            ->selectRaw('COALESCE(SUM(m.harga_modal * d.jumlah), 0) AS total_hpp')
-            ->value('total_hpp');
-
-        $laba = (float) ($ringkasan->total_penjualan ?? 0) - (float) $totalHpp;
 
         $menuTerlaris = DB::table('detail_pesanan as d')
             ->join('pesanan as p', 'p.id_pesanan', '=', 'd.id_pesanan')
@@ -70,8 +59,6 @@ class LaporanController extends Controller
             'dari' => $dari,
             'sampai' => $sampai,
             'ringkasan' => $ringkasan,
-            'totalHpp' => $totalHpp,
-            'laba' => $laba,
             'menuTerlaris' => $menuTerlaris,
             'perHari' => $perHari,
             'metodeBayar' => $metodeBayar,

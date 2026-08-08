@@ -25,37 +25,25 @@
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-6 col-xl-2">
+        <div class="col-6 col-xl-3">
             <div class="card"><div class="card-body text-center">
                 <div class="fs-4 fw-bold brand-text">{{ number_format($ringkasan->jumlah_pesanan ?? 0) }}</div>
                 <div class="small text-secondary">Pesanan</div>
             </div></div>
         </div>
-        <div class="col-6 col-xl-2">
+        <div class="col-6 col-xl-3">
             <div class="card"><div class="card-body text-center">
                 <div class="fs-4 fw-bold brand-text">{{ \App\Support\Format::rupiah($ringkasan->total_penjualan ?? 0) }}</div>
                 <div class="small text-secondary">Penjualan</div>
             </div></div>
         </div>
-        <div class="col-6 col-xl-2">
-            <div class="card"><div class="card-body text-center">
-                <div class="fs-4 fw-bold text-danger">{{ \App\Support\Format::rupiah($totalHpp ?? 0) }}</div>
-                <div class="small text-secondary">HPP (Modal)</div>
-            </div></div>
-        </div>
-        <div class="col-6 col-xl-2">
-            <div class="card"><div class="card-body text-center">
-                <div class="fs-4 fw-bold {{ ($laba ?? 0) >= 0 ? 'text-success' : 'text-danger' }}">{{ \App\Support\Format::rupiah($laba ?? 0) }}</div>
-                <div class="small text-secondary">Laba Bersih</div>
-            </div></div>
-        </div>
-        <div class="col-6 col-xl-2">
+        <div class="col-6 col-xl-3">
             <div class="card"><div class="card-body text-center">
                 <div class="fs-4 fw-bold text-warning">{{ $ringkasan->take_away ?? 0 }}</div>
                 <div class="small text-secondary">Take Away</div>
             </div></div>
         </div>
-        <div class="col-6 col-xl-2">
+        <div class="col-6 col-xl-3">
             <div class="card"><div class="card-body text-center">
                 <div class="fs-4 fw-bold text-success">{{ $ringkasan->delivery ?? 0 }}</div>
                 <div class="small text-secondary">Delivery</div>

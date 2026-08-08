@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS pesanan (
   tanggal_pesanan DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   id_pelanggan    INT NOT NULL,
   id_karyawan     INT NOT NULL,
-  jenis_pesanan   ENUM('Dine-in','Take Away','Delivery') NOT NULL,
+  jenis_pesanan   ENUM('Take Away','Delivery') NOT NULL,
   jarak_meter     INT NULL,
   status_pesanan  ENUM('Diproses','Selesai','Diantar','Dibatalkan') NOT NULL DEFAULT 'Diproses',
   PRIMARY KEY (id_pesanan),

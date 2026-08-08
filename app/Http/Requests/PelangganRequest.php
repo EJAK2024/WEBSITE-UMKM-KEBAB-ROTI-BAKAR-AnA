@@ -17,6 +17,7 @@ class PelangganRequest extends FormRequest
             'nama_pelanggan' => ['required', 'string', 'max:50'],
             'no_telepon' => ['nullable', 'string', 'max:20'],
             'alamat' => ['nullable', 'string', 'max:150'],
+            'jarak_meter' => ['nullable', 'numeric', 'min:0', 'max:99999'],
         ];
     }
 
@@ -25,5 +26,12 @@ class PelangganRequest extends FormRequest
         return [
             'nama_pelanggan.required' => 'Nama pelanggan wajib diisi.',
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('jarak_meter') && $this->jarak_meter === null) {
+            $this->merge(['jarak_meter' => 0]);
+        }
     }
 }

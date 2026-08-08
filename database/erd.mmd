@@ -1,0 +1,111 @@
+%%{init: {'themeVariables': {'diagramPadding': '80', 'fontSize': '18px', 'nodeSpacing': '80', 'rankSpacing': '80', 'primaryColor': '#ffffff', 'secondaryColor': '#f4f6f8', 'lineColor': '#222', 'textColor': '#111'}}}%%
+erDiagram
+    %% ============================================================
+    %% ERD UMKM Kebab dan Roti Bakar AnA — db_kebab_ana
+    %% Sumber: database/schema.sql
+    %% ============================================================
+
+    KATEGORI_MENU {
+        int id_kategori PK
+        varchar(30) nama_kategori UK
+    }
+
+    MENU {
+        int id_menu PK
+        varchar(50) nama_menu
+        int id_kategori FK
+        decimal(10,2) harga
+        decimal(10,2) harga_modal
+        enum status
+    }
+
+    SUPPLIER {
+        int id_supplier PK
+        varchar(50) nama_supplier
+        varchar(50) jenis_pasokan
+        enum peran
+    }
+
+    BAHAN_BAKU {
+        int id_bahan PK
+        varchar(50) nama_bahan UK
+        varchar(20) satuan
+        int id_supplier_utama FK
+        int id_supplier_cadangan FK
+        decimal(10,2) stok
+        decimal(10,2) stok_minimum
+        date tanggal_kedaluwarsa
+    }
+
+    MENU_BAHAN_BAKU {
+        int id_menu PK, FK
+        int id_bahan PK, FK
+        varchar(20) takaran
+        decimal(10,2) qty_per_menu
+    }
+
+    JABATAN {
+        int id_jabatan PK
+        varchar(30) nama_jabatan UK
+    }
+
+    KARYAWAN {
+        int id_karyawan PK
+        varchar(50) nama_karyawan
+        varchar(50) username UK
+        varchar(255) password
+        varchar(20) no_telepon
+    }
+
+    KARYAWAN_JABATAN {
+        int id_karyawan PK, FK
+        int id_jabatan PK, FK
+    }
+
+    PELANGGAN {
+        int id_pelanggan PK
+        varchar(50) nama_pelanggan
+        varchar(20) no_telepon
+        varchar(150) alamat
+    }
+
+    PESANAN {
+        int id_pesanan PK
+        datetime tanggal_pesanan
+        int id_pelanggan FK
+        int id_karyawan FK
+        enum jenis_pesanan
+        int jarak_meter
+        enum status_pesanan
+    }
+
+    DETAIL_PESANAN {
+        int id_detail PK
+        int id_pesanan FK
+        int id_menu FK
+        int jumlah
+        decimal(10,2) subtotal
+    }
+
+    PEMBAYARAN {
+        int id_pembayaran PK
+        int id_pesanan FK, UK
+        enum metode_pembayaran
+        decimal(10,2) biaya_ongkir
+        decimal(10,2) total_bayar
+        datetime tanggal_bayar
+    }
+
+    %% Relasi
+    KATEGORI_MENU ||--o{ MENU : "memiliki"
+    MENU ||--o{ MENU_BAHAN_BAKU : "tersusun dari"
+    BAHAN_BAKU ||--o{ MENU_BAHAN_BAKU : "dipakai pada"
+    SUPPLIER ||--o{ BAHAN_BAKU : "supplier utama"
+    SUPPLIER ||--o{ BAHAN_BAKU : "supplier cadangan"
+    JABATAN ||--o{ KARYAWAN_JABATAN : "diisi"
+    KARYAWAN ||--o{ KARYAWAN_JABATAN : "menduduki"
+    PELANGGAN ||--o{ PESANAN : "memesan"
+    KARYAWAN ||--o{ PESANAN : "melayani"
+    PESANAN ||--|{ DETAIL_PESANAN : "berisi"
+    MENU ||--o{ DETAIL_PESANAN : "di-pesan pada"
+    PESANAN ||--o| PEMBAYARAN : "dibayar"

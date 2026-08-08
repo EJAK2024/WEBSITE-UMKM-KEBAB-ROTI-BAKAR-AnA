@@ -107,6 +107,7 @@ CREATE TABLE IF NOT EXISTS pelanggan (
   nama_pelanggan VARCHAR(50) NOT NULL,
   no_telepon     VARCHAR(20) NULL,
   alamat         VARCHAR(150) NULL,
+  jarak_meter    DECIMAL(10,2) NOT NULL DEFAULT 0,
   PRIMARY KEY (id_pelanggan)
 ) ENGINE=InnoDB;
 
@@ -116,7 +117,7 @@ CREATE TABLE IF NOT EXISTS pesanan (
   tanggal_pesanan DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   id_pelanggan    INT NOT NULL,
   id_karyawan     INT NOT NULL,
-  jenis_pesanan   ENUM('Dine-in','Take Away','Delivery') NOT NULL,
+  jenis_pesanan   ENUM('Take Away','Delivery') NOT NULL,
   jarak_meter     INT NULL,
   status_pesanan  ENUM('Diproses','Selesai','Diantar','Dibatalkan') NOT NULL DEFAULT 'Diproses',
   PRIMARY KEY (id_pesanan),

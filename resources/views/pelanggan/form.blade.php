@@ -29,6 +29,12 @@
                             <label class="form-label">Alamat</label>
                             <textarea name="alamat" rows="3" class="form-control">{{ old('alamat', $pelanggan->alamat ?? '') }}</textarea>
                         </div>
+                        <div class="mb-3">
+                            <label class="form-label">Jarak (meter)</label>
+                            <input type="number" step="100" min="0" name="jarak_meter" class="form-control"
+                                   value="{{ old('jarak_meter', $pelanggan->jarak_meter ?? '') }}">
+                            <small class="text-secondary">Jarak toko ke alamat pelanggan. Dipakai untuk menghitung ongkir delivery otomatis.</small>
+                        </div>
                         <div class="d-flex justify-content-end gap-2">
                             <a href="{{ route('pelanggan.index') }}" class="btn btn-outline-secondary">Batal</a>
                             <button class="btn btn-brand">Simpan</button>

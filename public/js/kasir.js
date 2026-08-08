@@ -3,6 +3,7 @@
  */
 
 const ONGKIR_TARIF = Number(document.body.dataset.ongkirTarif || 3000);
+const ONGKIR_TARIF_DASAR = Number(document.body.dataset.ongkirTarifDasar || 5000);
 const ONGKIR_MIN = Number(document.body.dataset.ongkirMinItem || 4);
 const ONGKIR_MAX_JARAK = Number(document.body.dataset.ongkirMaxJarak || 800);
 
@@ -41,8 +42,8 @@ function hitungTotal() {
             const blok = Math.ceil(lebihDari / 500);
             ongkir = blok * ONGKIR_TARIF;
         } else if (item < ONGKIR_MIN) {
-            // Qty < 4: tetap bayar ongkir
-            ongkir = ONGKIR_TARIF;
+            // Qty < 4 & jarak <= 800m: tetap bayar ongkir dasar
+            ongkir = ONGKIR_TARIF_DASAR;
         }
     }
     return { subtotal, ongkir, total: subtotal + ongkir, item };
@@ -164,11 +165,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#pilihJenis input').forEach((radio) => {
         radio.addEventListener('change', () => {
             const delivery = radio.value === 'Delivery';
-            document.getElementById('jarakNote').style.display = delivery ? 'inline' : 'none';
+            document.getElementById('blokJarak').style.display = delivery ? '' : 'none';
             document.getElementById('jarakKm').required = delivery;
             renderKeranjang();
         });
     });
+
+    document.getElementById('jarakKm').addEventListener('input', renderKeranjang);
 
     document.getElementById('metodeBayar').addEventListener('change', (e) => {
         document.getElementById('blokUang').style.display = e.target.value === 'Tunai' ? '' : 'none';
@@ -176,7 +179,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.getElementById('pilihPelanggan').addEventListener('change', (e) => {
+        const sel = e.target.options[e.target.selectedIndex];
+        const jarak = sel && Number(sel.dataset.jarak) > 0 ? Number(sel.dataset.jarak) : '';
+        document.getElementById('jarakKm').value = jarak;
         document.getElementById('blokPelangganBaru').style.display = e.target.value ? 'none' : '';
+        renderKeranjang();
     });
 
     renderKeranjang();

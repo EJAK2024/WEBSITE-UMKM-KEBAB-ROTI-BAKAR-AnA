@@ -28,7 +28,7 @@ class Pesanan extends Model
         'jarak_meter' => 'integer',
     ];
 
-    const JENIS_PESANAN = ['Dine-in', 'Take Away', 'Delivery'];
+    const JENIS_PESANAN = ['Take Away', 'Delivery'];
 
     const STATUS_PESANAN = ['Diproses', 'Selesai', 'Diantar', 'Dibatalkan'];
 

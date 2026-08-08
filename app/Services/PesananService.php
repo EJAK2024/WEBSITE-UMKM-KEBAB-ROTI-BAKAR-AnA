@@ -69,7 +69,14 @@ class PesananService
     public function buatPesanan(array $data): int
     {
         $hitungan = $this->hitungSubtotal($data['items']);
-        $jarakMeter = $data['jenis_pesanan'] === 'Delivery' ? (float) ($data['jarak_km'] ?? 0) : null;
+        $jarakMeter = null;
+        if ($data['jenis_pesanan'] === 'Delivery') {
+            $jarakMeter = (float) ($data['jarak_km'] ?? 0);
+            if ($jarakMeter <= 0 && !empty($data['id_pelanggan'])) {
+                $pelanggan = Pelanggan::find($data['id_pelanggan']);
+                $jarakMeter = (float) ($pelanggan?->jarak_meter ?? 0);
+            }
+        }
         $biayaOngkir = $this->hitungOngkir($data['jenis_pesanan'], $hitungan['jumlah_total'], $jarakMeter);
         $totalBayar = $hitungan['subtotal_total'] + $biayaOngkir;
 

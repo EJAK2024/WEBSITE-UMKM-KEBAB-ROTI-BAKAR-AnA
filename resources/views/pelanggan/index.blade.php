@@ -25,6 +25,7 @@
                         <th>Nama</th>
                         <th>No. Telepon</th>
                         <th>Alamat</th>
+                        <th class="text-end">Jarak</th>
                         <th class="text-center">Total Pesanan</th>
                         <th class="text-end">Aksi</th>
                     </tr>
@@ -36,6 +37,7 @@
                             <td class="fw-semibold">{{ $p->nama_pelanggan }}</td>
                             <td>{{ $p->no_telepon ?: '-' }}</td>
                             <td class="text-secondary small">{{ $p->alamat ?: '-' }}</td>
+                            <td class="text-end">{{ $p->jarak_meter > 0 ? number_format((float) $p->jarak_meter, 0, ',', '.') . ' m' : '-' }}</td>
                             <td class="text-center">{{ $p->pesanan_count }}</td>
                             <td class="text-end">
                                 <a href="{{ route('pelanggan.edit', $p) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>

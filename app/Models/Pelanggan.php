@@ -12,7 +12,11 @@ class Pelanggan extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['nama_pelanggan', 'no_telepon', 'alamat'];
+    protected $fillable = ['nama_pelanggan', 'no_telepon', 'alamat', 'jarak_meter'];
+
+    protected $casts = [
+        'jarak_meter' => 'decimal:2',
+    ];
 
     public function pesanan()
     {

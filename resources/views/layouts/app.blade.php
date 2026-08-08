@@ -394,7 +394,7 @@
     </style>
     @stack('styles')
 </head>
-<body data-ongkir-tarif="{{ config('ongkir.jarak_biaya_per_500m') }}" data-ongkir-min-item="{{ config('ongkir.gratis_min_item') }}" data-ongkir-max-jarak="{{ config('ongkir.gratis_max_jarak_m') }}">
+<body data-ongkir-tarif="{{ config('ongkir.jarak_biaya_per_500m') }}" data-ongkir-tarif-dasar="{{ config('ongkir.tarif') }}" data-ongkir-min-item="{{ config('ongkir.gratis_min_item') }}" data-ongkir-max-jarak="{{ config('ongkir.gratis_max_jarak_m') }}">
 
 <div class="bg-blob bg-blob-1"></div>
 <div class="bg-blob bg-blob-2"></div>
@@ -466,12 +466,9 @@
                     <div class="fw-semibold small text-white">{{ auth()->user()->nama_karyawan }}</div>
                     <small style="color:var(--text-secondary);">{{ auth()->user()->daftar_jabatan ?: 'Karyawan' }}</small>
                 </div>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button class="btn btn-outline-brand btn-sm" title="Keluar">
-                        <i class="bi bi-box-arrow-right"></i>
-                    </button>
-                </form>
+                <a href="{{ route('logout') }}" class="btn btn-outline-brand btn-sm" title="Keluar" onclick="return confirm('Yakin ingin keluar?');">
+                    <i class="bi bi-box-arrow-right"></i>
+                </a>
             </div>
         </div>
     </nav>

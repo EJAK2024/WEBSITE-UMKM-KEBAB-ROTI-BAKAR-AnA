@@ -1,0 +1,89 @@
+erDiagram
+    %% ============================================================
+    %% ERD LOGIKAL UMKM Kebab dan Roti Bakar AnA — db_kebab_ana
+    %% Fokus pada entitas, atribut, dan relasi bisnis.
+    %% Sumber: database/schema.sql
+    %% ============================================================
+
+    KATEGORI_MENU {
+        nomor id_kategori PK
+        teks nama_kategori
+    }
+
+    MENU {
+        nomor id_menu PK
+        teks nama_menu
+        jumlah harga
+        jumlah harga_modal
+        status status_menu
+    }
+
+    SUPPLIER {
+        nomor id_supplier PK
+        teks nama_supplier
+        teks jenis_pasokan
+        status peran
+    }
+
+    BAHAN_BAKU {
+        nomor id_bahan PK
+        teks nama_bahan
+        teks satuan
+        jumlah stok
+        jumlah stok_minimum
+        tanggal tanggal_kedaluwarsa
+    }
+
+    JABATAN {
+        nomor id_jabatan PK
+        teks nama_jabatan
+    }
+
+    KARYAWAN {
+        nomor id_karyawan PK
+        teks nama_karyawan
+        teks username
+        teks password
+        teks no_telepon
+    }
+
+    PELANGGAN {
+        nomor id_pelanggan PK
+        teks nama_pelanggan
+        teks no_telepon
+        teks alamat
+    }
+
+    PESANAN {
+        nomor id_pesanan PK
+        tanggal tanggal_pesanan
+        status jenis_pesanan
+        jumlah jarak_meter
+        status status_pesanan
+    }
+
+    DETAIL_PESANAN {
+        nomor id_detail PK
+        jumlah jumlah
+        jumlah subtotal
+    }
+
+    PEMBAYARAN {
+        nomor id_pembayaran PK
+        status metode_pembayaran
+        jumlah biaya_ongkir
+        jumlah total_bayar
+        tanggal tanggal_bayar
+    }
+
+    %% Relasi bisnis
+    KATEGORI_MENU ||--o{ MENU : "memiliki banyak"
+    MENU }o--o{ BAHAN_BAKU : "tersusun atas"
+    SUPPLIER ||--o{ BAHAN_BAKU : "pemasok utama"
+    SUPPLIER ||--o{ BAHAN_BAKU : "pemasok cadangan"
+    KARYAWAN }o--o{ JABATAN : "menduduki"
+    PELANGGAN ||--o{ PESANAN : "melakukan"
+    KARYAWAN ||--o{ PESANAN : "melayani"
+    PESANAN ||--o{ DETAIL_PESANAN : "memuat"
+    MENU ||--o{ DETAIL_PESANAN : "tercantum dalam"
+    PESANAN ||--o| PEMBAYARAN : "memiliki"
